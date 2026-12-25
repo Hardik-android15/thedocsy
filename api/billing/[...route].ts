@@ -1,0 +1,21 @@
+import { resolveSubRoute } from '../_auth.ts';
+import { sendJson, type ApiRequest, type ApiResponse } from '../ai/_http.ts';
+import createOrderHandler from './_create-order.ts';
+import refundHandler from './_refund.ts';
+import verifyHandler from './_verify.ts';
+
+const ROUTES: Record<string, (req: ApiRequest, res: ApiResponse) => Promise<void>> = {
+  'create-order': createOrderHandler,
+  refund: refundHandler,
+  verify: verifyHandler,
+};
+
+export default async function handler(req: ApiRequest, res: ApiResponse): Promise<void> {
+  const route = resolveSubRoute(req, '/api/billing');
+  const target = ROUTES[route];
+  if (!target) {
+    sendJson(res, 404, { error: `Unknown billing route: /api/billing/${route}` });
+    return;
+  }
+  await target(req, res);
+}

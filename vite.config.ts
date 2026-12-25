@@ -24,29 +24,12 @@ const SERVER_AI_ENV_KEYS = [
   'RAZORPAY_WEBHOOK_SECRET',
 ] as const;
 
-const AI_ROUTES: Record<string, string> = {
-  '/api/ai/chat': './api/ai/chat.ts',
-  '/api/ai/summarize': './api/ai/summarize.ts',
-  '/api/ai/extract': './api/ai/extract.ts',
-  '/api/ai/translate': './api/ai/translate.ts',
-  '/api/ai/analyze': './api/ai/analyze.ts',
-  '/api/billing/create-order': './api/billing/create-order.ts',
-  '/api/billing/verify': './api/billing/verify.ts',
-  '/api/billing/refund': './api/billing/refund.ts',
-  '/api/account/me': './api/account/me.ts',
-  '/api/account/upsert': './api/account/upsert.ts',
-  '/api/account/logout': './api/account/logout.ts',
-  '/api/account/documents': './api/account/documents.ts',
-  '/api/account/tickets': './api/account/tickets.ts',
-  '/api/account/bootstrap': './api/account/bootstrap.ts',
-  '/api/admin/overview': './api/admin/overview.ts',
-  '/api/admin/users': './api/admin/users.ts',
-  '/api/admin/features': './api/admin/features.ts',
-  '/api/admin/coupons': './api/admin/coupons.ts',
-  '/api/admin/tickets': './api/admin/tickets.ts',
-  '/api/admin/settings': './api/admin/settings.ts',
-  '/api/admin/logs': './api/admin/logs.ts',
-};
+const API_ROUTERS: Array<{ prefix: string; modulePath: string }> = [
+  { prefix: '/api/account/', modulePath: './api/account/[...route].ts' },
+  { prefix: '/api/admin/', modulePath: './api/admin/[...route].ts' },
+  { prefix: '/api/ai/', modulePath: './api/ai/[...route].ts' },
+  { prefix: '/api/billing/', modulePath: './api/billing/[...route].ts' },
+];
 
 export default defineConfig(({mode}) => {
   // Load .env and .env.local into Node's process.env for local /api/ai/* dev middleware only.
@@ -68,14 +51,12 @@ export default defineConfig(({mode}) => {
         configureServer(server) {
           server.middlewares.use((req, res, next) => {
             const urlPath = (req.url || '').split('?')[0];
-            let targetModule = AI_ROUTES[urlPath];
-            if (!targetModule && /^\/api\/admin\/users\/[^/]+$/.test(urlPath)) {
-              targetModule = './api/admin/users/[id].ts';
-            }
-            if (!targetModule) {
+            const matchedRouter = API_ROUTERS.find((entry) => urlPath.startsWith(entry.prefix));
+            if (!matchedRouter) {
               next();
               return;
             }
+            const targetModule = matchedRouter.modulePath;
             server
               .ssrLoadModule(targetModule)
               .then((mod) => {

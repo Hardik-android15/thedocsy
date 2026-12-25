@@ -4,7 +4,10 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/api/account/(.*)", "destination": "/api/account/[...route]?__route=$1" },
+    { "source": "/api/admin/(.*)", "destination": "/api/admin/[...route]?__route=$1" },
+    { "source": "/api/ai/(.*)", "destination": "/api/ai/[...route]?__route=$1" },
+    { "source": "/api/billing/(.*)", "destination": "/api/billing/[...route]?__route=$1" },
     { "source": "/pdf-tools", "destination": "/index.html" },
     { "source": "/pdf-tools/(.*)", "destination": "/index.html" },
     { "source": "/ai", "destination": "/index.html" },

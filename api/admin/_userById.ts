@@ -7,8 +7,8 @@ import {
   logAdminAction,
   requireAdmin,
   serializeUser,
-} from '../../_auth.ts';
-import { getPrisma } from '../../_prisma.ts';
+} from '../_auth.ts';
+import { getPrisma } from '../_prisma.ts';
 import {
   HttpError,
   handleEndpointError,
@@ -16,7 +16,7 @@ import {
   sendJson,
   type ApiRequest,
   type ApiResponse,
-} from '../../ai/_http.ts';
+} from '../ai/_http.ts';
 
 const VALID_PLANS = new Set<Plan>(['FREE', 'STARTER', 'PRO', 'BUSINESS']);
 

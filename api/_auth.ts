@@ -182,11 +182,54 @@ export function extractQueryParam(req: ApiRequest, key: string): string {
 export function extractPathId(req: ApiRequest, prefix: string): string {
   const urlPath = (req.url || '').split('?')[0];
   if (urlPath.startsWith(prefix)) {
-    return decodeURIComponent(urlPath.slice(prefix.length).replace(/\/+$/, ''));
+    const raw = decodeURIComponent(urlPath.slice(prefix.length).replace(/\/+$/, ''));
+    if (raw && !raw.includes('[...')) return raw;
+  }
+  const routeParam =
+    (typeof req.query?.__route === 'string' && req.query.__route) ||
+    (Array.isArray(req.query?.route) ? req.query.route.join('/') : typeof req.query?.route === 'string' ? req.query.route : '');
+  if (routeParam) {
+    const stripped = routeParam.replace(/^\/+|\/+$/g, '');
+    if (prefix.endsWith('/users/') && stripped.startsWith('users/')) {
+      return decodeURIComponent(stripped.slice('users/'.length));
+    }
   }
   if (req.query && typeof req.query.id === 'string') {
     return req.query.id.trim();
   }
+  return '';
+}
+
+/**
+ * Resolves the sub-route inside a catch-all serverless function across:
+ * 1) direct req.url (Vite dev middleware & Vercel direct routing)
+ * 2) vercel.json rewrite query param (?__route=...)
+ * 3) Vercel native catch-all query param (req.query.route)
+ */
+export function resolveSubRoute(req: ApiRequest, apiPrefix: string): string {
+  const urlPath = (req.url || '').split('?')[0];
+  const normalizedPrefix = apiPrefix.endsWith('/') ? apiPrefix : `${apiPrefix}/`;
+
+  if (urlPath.startsWith(normalizedPrefix)) {
+    const rest = urlPath.slice(normalizedPrefix.length).replace(/^\/+|\/+$/g, '');
+    if (rest && !rest.startsWith('[...')) {
+      return rest;
+    }
+  }
+
+  const fromQuery = extractQueryParam(req, '__route');
+  if (fromQuery) {
+    return decodeURIComponent(fromQuery).replace(/^\/+|\/+$/g, '');
+  }
+
+  const nativeRoute = req.query?.route;
+  if (Array.isArray(nativeRoute) && nativeRoute.length > 0) {
+    return nativeRoute.join('/').replace(/^\/+|\/+$/g, '');
+  }
+  if (typeof nativeRoute === 'string' && nativeRoute.trim()) {
+    return nativeRoute.trim().replace(/^\/+|\/+$/g, '');
+  }
+
   return '';
 }
 
