@@ -1,0 +1,6 @@
+{
+  "name": "FolioGrid — AI Document & PDF Workspace",
+  "description": "One privacy-first workspace for PDF tools, AI document comprehension, GST business invoicing, and creative utilities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,165 @@
+// Prisma schema for FolioGrid Workspace (PostgreSQL / Supabase compatible)
+// NOTE: UsageRecord intentionally never stores raw document text or sensitive filenames.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Plan {
+  FREE
+  STARTER
+  PRO
+  BUSINESS
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum FeatureAccessLevel {
+  FREE
+  PAID
+}
+
+enum SupportTicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+}
+
+model User {
+  id                 String              @id @default(cuid())
+  email              String              @unique
+  name               String?
+  role               UserRole            @default(USER)
+  plan               Plan                @default(FREE)
+  isBanned           Boolean             @default(false)
+  creditsRemaining   Int                 @default(5)
+  creditsResetAt     DateTime            @default(now())
+  referralCode       String              @unique
+  referredBy         String?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  usageRecords       UsageRecord[]
+  savedDocuments     SavedDocument[]
+  subscriptionEvents SubscriptionEvent[]
+  supportTickets     SupportTicket[]
+}
+
+model UsageRecord {
+  id          String   @id @default(cuid())
+  userId      String
+  tool        String
+  provider    String
+  model       String
+  creditsUsed Int
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([tool, createdAt])
+}
+
+model SavedDocument {
+  id           String   @id @default(cuid())
+  userId       String
+  toolType     String
+  title        String
+  metadataJson Json
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model SubscriptionEvent {
+  id         String   @id @default(cuid())
+  userId     String
+  gateway    String
+  externalId String   @unique
+  plan       Plan     @default(PRO)
+  couponCode String?
+  status     String   // CAPTURED | FAILED | REFUNDED
+  amountInr  Int
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model FeatureFlag {
+  id          String             @id @default(cuid())
+  toolId      String             @unique
+  enabled     Boolean            @default(true)
+  accessLevel FeatureAccessLevel @default(FREE)
+  creditCost  Int                @default(0)
+  updatedAt   DateTime           @updatedAt
+}
+
+model SystemConfig {
+  id                   String   @id @default("default")
+  maintenanceMode      Boolean  @default(false)
+  announcementBanner   String?
+  defaultFreeCredits   Int      @default(5)
+  activeAiProvider     String   @default("gemini") // 'gemini' | 'groq' | 'openrouter'
+  dailyAiSpendCapInr   Int      @default(500)
+  referralBonusCredits Int      @default(10)
+  updatedAt            DateTime @updatedAt
+}
+
+model Coupon {
+  id              String    @id @default(cuid())
+  code            String    @unique
+  discountPercent Int
+  validPlans      String[]
+  maxUses         Int
+  usedCount       Int       @default(0)
+  expiresAt       DateTime?
+  isActive        Boolean   @default(true)
+  createdAt       DateTime  @default(now())
+}
+
+model SupportTicket {
+  id        String              @id @default(cuid())
+  userId    String?
+  email     String
+  subject   String
+  message   String
+  replyNote String?
+  status    SupportTicketStatus @default(OPEN)
+  createdAt DateTime            @default(now())
+  updatedAt DateTime            @updatedAt
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+}
+
+model AdminAuditLog {
+  id         String   @id @default(cuid())
+  adminEmail String
+  action     String
+  target     String
+  details    String
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model BlockedIp {
+  id        String   @id @default(cuid())
+  ip        String   @unique
+  reason    String
+  createdAt DateTime @default(now())
+}
