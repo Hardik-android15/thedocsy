@@ -1,56 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Core public pages -->
-  <url><loc>https://thedocsy.app/</loc><priority>1.0</priority></url>
-  <url><loc>https://thedocsy.app/pricing</loc><priority>0.9</priority></url>
-  <url><loc>https://thedocsy.app/about</loc><priority>0.6</priority></url>
-  <url><loc>https://thedocsy.app/contact</loc><priority>0.6</priority></url>
-  <url><loc>https://thedocsy.app/privacy</loc><priority>0.5</priority></url>
-  <url><loc>https://thedocsy.app/terms</loc><priority>0.5</priority></url>
+  <url><loc>https://www.thedocsy.in/</loc><priority>1.0</priority></url>
+  <url><loc>https://www.thedocsy.in/pricing</loc><priority>0.9</priority></url>
+  <url><loc>https://www.thedocsy.in/about</loc><priority>0.6</priority></url>
+  <url><loc>https://www.thedocsy.in/contact</loc><priority>0.6</priority></url>
+  <url><loc>https://www.thedocsy.in/privacy</loc><priority>0.5</priority></url>
+  <url><loc>https://www.thedocsy.in/terms</loc><priority>0.5</priority></url>
 
   <!-- Category hubs -->
-  <url><loc>https://thedocsy.app/pdf-tools</loc><priority>0.9</priority></url>
-  <url><loc>https://thedocsy.app/ai</loc><priority>0.9</priority></url>
-  <url><loc>https://thedocsy.app/business</loc><priority>0.9</priority></url>
-  <url><loc>https://thedocsy.app/creative-lab</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/pdf-tools</loc><priority>0.9</priority></url>
+  <url><loc>https://www.thedocsy.in/ai</loc><priority>0.9</priority></url>
+  <url><loc>https://www.thedocsy.in/business</loc><priority>0.9</priority></url>
+  <url><loc>https://www.thedocsy.in/creative-lab</loc><priority>0.8</priority></url>
 
   <!-- PDF Tools (14) -->
-  <url><loc>https://thedocsy.app/pdf-tools/merge-pdf</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/pdf-tools/split-pdf</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/pdf-tools/rotate-pdf</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/pdf-tools/compress-pdf</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/pdf-tools/remove-pages</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/pdf-tools/organize-pdf</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/pdf-tools/pdf-to-jpg</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/pdf-tools/pdf-to-png</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/pdf-tools/jpg-to-pdf</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/pdf-tools/png-to-pdf</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/pdf-tools/pdf-to-word</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/pdf-tools/pdf-to-excel</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/pdf-tools/word-to-pdf</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/pdf-tools/excel-to-pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/pdf-tools/merge-pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/pdf-tools/split-pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/pdf-tools/rotate-pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/pdf-tools/compress-pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/pdf-tools/remove-pages</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/pdf-tools/organize-pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/pdf-tools/pdf-to-jpg</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/pdf-tools/pdf-to-png</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/pdf-tools/jpg-to-pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/pdf-tools/png-to-pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/pdf-tools/pdf-to-word</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/pdf-tools/pdf-to-excel</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/pdf-tools/word-to-pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/pdf-tools/excel-to-pdf</loc><priority>0.8</priority></url>
 
   <!-- AI Workspace (6) -->
-  <url><loc>https://thedocsy.app/ai/chat-with-pdf</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/ai/pdf-summary</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/ai/document-extractor</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/ai/document-translator</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/ai/resume-analyzer</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/ai/contract-analyzer</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/ai/chat-with-pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/ai/pdf-summary</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/ai/document-extractor</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/ai/document-translator</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/ai/resume-analyzer</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/ai/contract-analyzer</loc><priority>0.8</priority></url>
 
   <!-- Business Tools (5) -->
-  <url><loc>https://thedocsy.app/business/invoice-generator</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/business/gst-invoice</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/business/quotation-generator</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/business/receipt-generator</loc><priority>0.8</priority></url>
-  <url><loc>https://thedocsy.app/business/estimate-generator</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/business/invoice-generator</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/business/gst-invoice</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/business/quotation-generator</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/business/receipt-generator</loc><priority>0.8</priority></url>
+  <url><loc>https://www.thedocsy.in/business/estimate-generator</loc><priority>0.8</priority></url>
 
   <!-- Creative Lab (7) -->
-  <url><loc>https://thedocsy.app/creative-lab/meme-generator</loc><priority>0.7</priority></url>
-  <url><loc>https://thedocsy.app/creative-lab/font-playground</loc><priority>0.7</priority></url>
-  <url><loc>https://thedocsy.app/creative-lab/color-playground</loc><priority>0.7</priority></url>
-  <url><loc>https://thedocsy.app/creative-lab/signature-creator</loc><priority>0.7</priority></url>
-  <url><loc>https://thedocsy.app/creative-lab/qr-generator</loc><priority>0.7</priority></url>
-  <url><loc>https://thedocsy.app/creative-lab/text-styler</loc><priority>0.7</priority></url>
-  <url><loc>https://thedocsy.app/creative-lab/daily-challenge</loc><priority>0.7</priority></url>
+  <url><loc>https://www.thedocsy.in/creative-lab/meme-generator</loc><priority>0.7</priority></url>
+  <url><loc>https://www.thedocsy.in/creative-lab/font-playground</loc><priority>0.7</priority></url>
+  <url><loc>https://www.thedocsy.in/creative-lab/color-playground</loc><priority>0.7</priority></url>
+  <url><loc>https://www.thedocsy.in/creative-lab/signature-creator</loc><priority>0.7</priority></url>
+  <url><loc>https://www.thedocsy.in/creative-lab/qr-generator</loc><priority>0.7</priority></url>
+  <url><loc>https://www.thedocsy.in/creative-lab/text-styler</loc><priority>0.7</priority></url>
+  <url><loc>https://www.thedocsy.in/creative-lab/daily-challenge</loc><priority>0.7</priority></url>
 </urlset>
